@@ -1,0 +1,107 @@
+/* Estilos generales */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f8f8;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Estilos para el input de descripción de tarea y fecha */
+#descripcion-tarea, #vencimiento-tarea {
+    width: 24%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; 
+    margin-bottom: 10px;
+}
+
+.contenedor-botones {
+    margin-bottom: 20px;
+}
+
+/* Estilos para los botones */
+button {
+    background-color: #8e7c0b;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 2px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+button[onclick="mostrarTareas"], 
+button[onclick="mostrarCompletadas"],
+button[onclick="mostrarPendientes"] {
+    background-color: #17b878;
+}
+
+button[onclick="mostrarTareas"]:hover,
+button[onclick="mostrarCompletadas"]:hover,
+button[onclick="mostrarPendientes"]:hover {
+    background-color: #138496;
+}
+
+
+/* Estilos para la lista de tareas */
+#tareas-lista {
+    list-style-type: none;
+    padding: 0;
+    width: 50%;
+    min-width: 400px;
+}
+
+#tareas-lista li {
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Espacio para el borde de color */
+    padding-left: 20px; 
+    /* Transición suave al aplicar colores */
+    transition: background-color 0.3s, border-left-color 0.3s;
+}
+
+#tareas-lista li:hover {
+    background-color: #f0f0f0;
+}
+
+
+
+/* Amarillo: faltan 7 días */
+#tareas-lista li.amarillo {
+    border-left: 10px solid #ffeb3b; 
+    background-color: #fffacd; 
+}
+
+/* Naranja: faltan 3 días */
+#tareas-lista li.naranja {
+    border-left: 10px solid #ff9800; 
+    background-color: #ffefd5;
+}
+
+/* Rojo: se ha pasado la fecha o es ese mismo día */
+#tareas-lista li.rojo {
+    border-left: 10px solid #f44336; 
+    background-color: #ffe5e5;
+    font-weight: bold; 
+}
